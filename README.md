@@ -37,7 +37,7 @@ The project uses government data to identify registration trends, compare vehicl
 
 ## Dashboard
 
-**View the interactive dashboard:** [PASTE YOUR UNLISTED LOOKER STUDIO LINK HERE]
+**View the interactive dashboard:** [https://datastudio.google.com/reporting/c43c9fcc-091a-467c-a286-2030753066c9]
 
 ## Repository Structure
 

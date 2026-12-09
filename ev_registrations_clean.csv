@@ -1,0 +1,417 @@
+State,Vehicle_Type,Year,Registrations
+Andaman & Nicobar Island,EV Bus,2023,0
+Andaman & Nicobar Island,EV Bus,2024,0
+Andaman & Nicobar Island,EV Bus,2025,2
+Andaman & Nicobar Island,EV Bus,2026,0
+Andaman & Nicobar Island,Four Wheeler,2023,14
+Andaman & Nicobar Island,Four Wheeler,2024,33
+Andaman & Nicobar Island,Four Wheeler,2025,112
+Andaman & Nicobar Island,Four Wheeler,2026,30
+Andaman & Nicobar Island,Two Wheeler,2023,12
+Andaman & Nicobar Island,Two Wheeler,2024,46
+Andaman & Nicobar Island,Two Wheeler,2025,86
+Andaman & Nicobar Island,Two Wheeler,2026,9
+Andhra Pradesh,EV Bus,2023,100
+Andhra Pradesh,EV Bus,2024,50
+Andhra Pradesh,EV Bus,2025,103
+Andhra Pradesh,EV Bus,2026,24
+Andhra Pradesh,Four Wheeler,2023,1655
+Andhra Pradesh,Four Wheeler,2024,5076
+Andhra Pradesh,Four Wheeler,2025,6934
+Andhra Pradesh,Four Wheeler,2026,1738
+Andhra Pradesh,Two Wheeler,2023,28549
+Andhra Pradesh,Two Wheeler,2024,48760
+Andhra Pradesh,Two Wheeler,2025,49417
+Andhra Pradesh,Two Wheeler,2026,13154
+Arunachal Pradesh,EV Bus,2023,0
+Arunachal Pradesh,EV Bus,2024,0
+Arunachal Pradesh,EV Bus,2025,10
+Arunachal Pradesh,EV Bus,2026,0
+Arunachal Pradesh,Four Wheeler,2023,17
+Arunachal Pradesh,Four Wheeler,2024,79
+Arunachal Pradesh,Four Wheeler,2025,169
+Arunachal Pradesh,Four Wheeler,2026,49
+Arunachal Pradesh,Two Wheeler,2023,3
+Arunachal Pradesh,Two Wheeler,2024,15
+Arunachal Pradesh,Two Wheeler,2025,47
+Arunachal Pradesh,Two Wheeler,2026,25
+Assam,EV Bus,2023,158
+Assam,EV Bus,2024,70
+Assam,EV Bus,2025,88
+Assam,EV Bus,2026,40
+Assam,Four Wheeler,2023,269
+Assam,Four Wheeler,2024,692
+Assam,Four Wheeler,2025,938
+Assam,Four Wheeler,2026,199
+Assam,Two Wheeler,2023,2453
+Assam,Two Wheeler,2024,4395
+Assam,Two Wheeler,2025,3671
+Assam,Two Wheeler,2026,708
+Bihar,EV Bus,2023,0
+Bihar,EV Bus,2024,3
+Bihar,EV Bus,2025,3
+Bihar,EV Bus,2026,1
+Bihar,Four Wheeler,2023,605
+Bihar,Four Wheeler,2024,1225
+Bihar,Four Wheeler,2025,1790
+Bihar,Four Wheeler,2026,440
+Bihar,Two Wheeler,2023,12408
+Bihar,Two Wheeler,2024,22144
+Bihar,Two Wheeler,2025,28083
+Bihar,Two Wheeler,2026,5952
+Chandigarh,EV Bus,2023,0
+Chandigarh,EV Bus,2024,0
+Chandigarh,EV Bus,2025,15
+Chandigarh,EV Bus,2026,27
+Chandigarh,Four Wheeler,2023,1036
+Chandigarh,Four Wheeler,2024,2276
+Chandigarh,Four Wheeler,2025,3283
+Chandigarh,Four Wheeler,2026,914
+Chandigarh,Two Wheeler,2023,2141
+Chandigarh,Two Wheeler,2024,1778
+Chandigarh,Two Wheeler,2025,1541
+Chandigarh,Two Wheeler,2026,260
+Chhattisgarh,EV Bus,2023,0
+Chhattisgarh,EV Bus,2024,84
+Chhattisgarh,EV Bus,2025,165
+Chhattisgarh,EV Bus,2026,35
+Chhattisgarh,Four Wheeler,2023,1539
+Chhattisgarh,Four Wheeler,2024,2517
+Chhattisgarh,Four Wheeler,2025,3968
+Chhattisgarh,Four Wheeler,2026,1071
+Chhattisgarh,Two Wheeler,2023,25325
+Chhattisgarh,Two Wheeler,2024,33173
+Chhattisgarh,Two Wheeler,2025,31021
+Chhattisgarh,Two Wheeler,2026,6799
+Delhi,EV Bus,2023,1121
+Delhi,EV Bus,2024,1036
+Delhi,EV Bus,2025,1382
+Delhi,EV Bus,2026,513
+Delhi,Four Wheeler,2023,8331
+Delhi,Four Wheeler,2024,11544
+Delhi,Four Wheeler,2025,22625
+Delhi,Four Wheeler,2026,6359
+Delhi,Two Wheeler,2023,37570
+Delhi,Two Wheeler,2024,31533
+Delhi,Two Wheeler,2025,36965
+Delhi,Two Wheeler,2026,7680
+Goa,EV Bus,2023,45
+Goa,EV Bus,2024,55
+Goa,EV Bus,2025,32
+Goa,EV Bus,2026,0
+Goa,Four Wheeler,2023,965
+Goa,Four Wheeler,2024,1500
+Goa,Four Wheeler,2025,2105
+Goa,Four Wheeler,2026,407
+Goa,Two Wheeler,2023,8406
+Goa,Two Wheeler,2024,10107
+Goa,Two Wheeler,2025,7662
+Goa,Two Wheeler,2026,1705
+Gujarat,EV Bus,2023,106
+Gujarat,EV Bus,2024,331
+Gujarat,EV Bus,2025,124
+Gujarat,EV Bus,2026,137
+Gujarat,Four Wheeler,2023,6592
+Gujarat,Four Wheeler,2024,10859
+Gujarat,Four Wheeler,2025,19747
+Gujarat,Four Wheeler,2026,5126
+Gujarat,Two Wheeler,2023,78511
+Gujarat,Two Wheeler,2024,65084
+Gujarat,Two Wheeler,2025,58960
+Gujarat,Two Wheeler,2026,13358
+Haryana,EV Bus,2023,0
+Haryana,EV Bus,2024,25
+Haryana,EV Bus,2025,69
+Haryana,EV Bus,2026,1
+Haryana,Four Wheeler,2023,2675
+Haryana,Four Wheeler,2024,8635
+Haryana,Four Wheeler,2025,13805
+Haryana,Four Wheeler,2026,2639
+Haryana,Two Wheeler,2023,7446
+Haryana,Two Wheeler,2024,19165
+Haryana,Two Wheeler,2025,13993
+Haryana,Two Wheeler,2026,2155
+Himachal Pradesh,EV Bus,2023,35
+Himachal Pradesh,EV Bus,2024,0
+Himachal Pradesh,EV Bus,2025,1
+Himachal Pradesh,EV Bus,2026,0
+Himachal Pradesh,Four Wheeler,2023,163
+Himachal Pradesh,Four Wheeler,2024,636
+Himachal Pradesh,Four Wheeler,2025,1277
+Himachal Pradesh,Four Wheeler,2026,329
+Himachal Pradesh,Two Wheeler,2023,890
+Himachal Pradesh,Two Wheeler,2024,1287
+Himachal Pradesh,Two Wheeler,2025,1065
+Himachal Pradesh,Two Wheeler,2026,201
+Jammu and Kashmir,EV Bus,2023,150
+Jammu and Kashmir,EV Bus,2024,50
+Jammu and Kashmir,EV Bus,2025,0
+Jammu and Kashmir,EV Bus,2026,0
+Jammu and Kashmir,Four Wheeler,2023,166
+Jammu and Kashmir,Four Wheeler,2024,430
+Jammu and Kashmir,Four Wheeler,2025,757
+Jammu and Kashmir,Four Wheeler,2026,184
+Jammu and Kashmir,Two Wheeler,2023,1834
+Jammu and Kashmir,Two Wheeler,2024,3001
+Jammu and Kashmir,Two Wheeler,2025,2495
+Jammu and Kashmir,Two Wheeler,2026,545
+Jharkhand,EV Bus,2023,2
+Jharkhand,EV Bus,2024,19
+Jharkhand,EV Bus,2025,24
+Jharkhand,EV Bus,2026,7
+Jharkhand,Four Wheeler,2023,468
+Jharkhand,Four Wheeler,2024,892
+Jharkhand,Four Wheeler,2025,1461
+Jharkhand,Four Wheeler,2026,289
+Jharkhand,Two Wheeler,2023,7412
+Jharkhand,Two Wheeler,2024,10337
+Jharkhand,Two Wheeler,2025,11819
+Jharkhand,Two Wheeler,2026,2298
+Karnataka,EV Bus,2023,275
+Karnataka,EV Bus,2024,1054
+Karnataka,EV Bus,2025,553
+Karnataka,EV Bus,2026,40
+Karnataka,Four Wheeler,2023,11971
+Karnataka,Four Wheeler,2024,20485
+Karnataka,Four Wheeler,2025,32404
+Karnataka,Four Wheeler,2026,7959
+Karnataka,Two Wheeler,2023,134952
+Karnataka,Two Wheeler,2024,155529
+Karnataka,Two Wheeler,2025,170863
+Karnataka,Two Wheeler,2026,40587
+Kerala,EV Bus,2023,70
+Kerala,EV Bus,2024,71
+Kerala,EV Bus,2025,8
+Kerala,EV Bus,2026,4
+Kerala,Four Wheeler,2023,9818
+Kerala,Four Wheeler,2024,14683
+Kerala,Four Wheeler,2025,28452
+Kerala,Four Wheeler,2026,6220
+Kerala,Two Wheeler,2023,61804
+Kerala,Two Wheeler,2024,66876
+Kerala,Two Wheeler,2025,80499
+Kerala,Two Wheeler,2026,19659
+Ladakh,EV Bus,2023,9
+Ladakh,EV Bus,2024,0
+Ladakh,EV Bus,2025,0
+Ladakh,EV Bus,2026,0
+Ladakh,Four Wheeler,2023,0
+Ladakh,Four Wheeler,2024,2
+Ladakh,Four Wheeler,2025,8
+Ladakh,Four Wheeler,2026,2
+Ladakh,Two Wheeler,2023,18
+Ladakh,Two Wheeler,2024,18
+Ladakh,Two Wheeler,2025,0
+Ladakh,Two Wheeler,2026,0
+Lakshadweep,EV Bus,2023,0
+Lakshadweep,EV Bus,2024,0
+Lakshadweep,EV Bus,2025,0
+Lakshadweep,EV Bus,2026,0
+Lakshadweep,Two Wheeler,2023,3
+Lakshadweep,Two Wheeler,2024,3
+Lakshadweep,Two Wheeler,2025,18
+Lakshadweep,Two Wheeler,2026,18
+Madhya Pradesh,EV Bus,2023,15
+Madhya Pradesh,EV Bus,2024,137
+Madhya Pradesh,EV Bus,2025,116
+Madhya Pradesh,EV Bus,2026,51
+Madhya Pradesh,Four Wheeler,2023,1737
+Madhya Pradesh,Four Wheeler,2024,3527
+Madhya Pradesh,Four Wheeler,2025,6684
+Madhya Pradesh,Four Wheeler,2026,1944
+Madhya Pradesh,Two Wheeler,2023,36824
+Madhya Pradesh,Two Wheeler,2024,65915
+Madhya Pradesh,Two Wheeler,2025,98713
+Madhya Pradesh,Two Wheeler,2026,26169
+Maharashtra,Four Wheeler,2023,13728
+Maharashtra,Four Wheeler,2024,23944
+Maharashtra,Four Wheeler,2025,46326
+Maharashtra,Four Wheeler,2026,10382
+Maharashtra,Two Wheeler,2023,168065
+Maharashtra,Two Wheeler,2024,210187
+Maharashtra,Two Wheeler,2025,216195
+Maharashtra,Two Wheeler,2026,46553
+Manipur,EV Bus,2023,0
+Manipur,EV Bus,2024,0
+Manipur,EV Bus,2025,0
+Manipur,EV Bus,2026,0
+Manipur,Four Wheeler,2023,30
+Manipur,Four Wheeler,2024,100
+Manipur,Four Wheeler,2025,167
+Manipur,Four Wheeler,2026,41
+Manipur,Two Wheeler,2023,89
+Manipur,Two Wheeler,2024,76
+Manipur,Two Wheeler,2025,334
+Manipur,Two Wheeler,2026,118
+Meghalaya,EV Bus,2023,0
+Meghalaya,EV Bus,2024,0
+Meghalaya,EV Bus,2025,0
+Meghalaya,EV Bus,2026,0
+Meghalaya,Four Wheeler,2023,20
+Meghalaya,Four Wheeler,2024,73
+Meghalaya,Four Wheeler,2025,206
+Meghalaya,Four Wheeler,2026,38
+Meghalaya,Two Wheeler,2023,74
+Meghalaya,Two Wheeler,2024,209
+Meghalaya,Two Wheeler,2025,224
+Meghalaya,Two Wheeler,2026,26
+Mizoram,EV Bus,2023,0
+Mizoram,EV Bus,2024,0
+Mizoram,EV Bus,2025,0
+Mizoram,EV Bus,2026,0
+Mizoram,Four Wheeler,2023,0
+Mizoram,Four Wheeler,2024,16
+Mizoram,Four Wheeler,2025,29
+Mizoram,Four Wheeler,2026,11
+Mizoram,Two Wheeler,2023,167
+Mizoram,Two Wheeler,2024,558
+Mizoram,Two Wheeler,2025,816
+Mizoram,Two Wheeler,2026,228
+Nagaland,EV Bus,2023,0
+Nagaland,EV Bus,2024,0
+Nagaland,EV Bus,2025,0
+Nagaland,EV Bus,2026,0
+Nagaland,Four Wheeler,2023,3
+Nagaland,Four Wheeler,2024,35
+Nagaland,Four Wheeler,2025,78
+Nagaland,Four Wheeler,2026,19
+Nagaland,Two Wheeler,2023,3
+Nagaland,Two Wheeler,2024,7
+Nagaland,Two Wheeler,2025,14
+Nagaland,Two Wheeler,2026,5
+Odisha,EV Bus,2023,21
+Odisha,EV Bus,2024,159
+Odisha,EV Bus,2025,287
+Odisha,EV Bus,2026,69
+Odisha,Four Wheeler,2023,1330
+Odisha,Four Wheeler,2024,3166
+Odisha,Four Wheeler,2025,6023
+Odisha,Four Wheeler,2026,1385
+Odisha,Two Wheeler,2023,38351
+Odisha,Two Wheeler,2024,56303
+Odisha,Two Wheeler,2025,67544
+Odisha,Two Wheeler,2026,18555
+Puducherry,EV Bus,2023,0
+Puducherry,EV Bus,2024,0
+Puducherry,EV Bus,2025,25
+Puducherry,EV Bus,2026,9
+Puducherry,Four Wheeler,2023,91
+Puducherry,Four Wheeler,2024,366
+Puducherry,Four Wheeler,2025,626
+Puducherry,Four Wheeler,2026,126
+Puducherry,Two Wheeler,2023,2450
+Puducherry,Two Wheeler,2024,4047
+Puducherry,Two Wheeler,2025,3875
+Puducherry,Two Wheeler,2026,1308
+Punjab,EV Bus,2023,0
+Punjab,EV Bus,2024,13
+Punjab,EV Bus,2025,1
+Punjab,EV Bus,2026,0
+Punjab,Four Wheeler,2023,791
+Punjab,Four Wheeler,2024,4150
+Punjab,Four Wheeler,2025,8367
+Punjab,Four Wheeler,2026,2218
+Punjab,Two Wheeler,2023,8758
+Punjab,Two Wheeler,2024,19858
+Punjab,Two Wheeler,2025,27264
+Punjab,Two Wheeler,2026,5322
+Rajasthan,EV Bus,2023,6
+Rajasthan,EV Bus,2024,16
+Rajasthan,EV Bus,2025,15
+Rajasthan,EV Bus,2026,4
+Rajasthan,Four Wheeler,2023,4540
+Rajasthan,Four Wheeler,2024,8016
+Rajasthan,Four Wheeler,2025,14310
+Rajasthan,Four Wheeler,2026,3668
+Rajasthan,Two Wheeler,2023,59489
+Rajasthan,Two Wheeler,2024,76814
+Rajasthan,Two Wheeler,2025,79710
+Rajasthan,Two Wheeler,2026,15628
+Sikkim,EV Bus,2023,0
+Sikkim,EV Bus,2024,1
+Sikkim,EV Bus,2025,0
+Sikkim,EV Bus,2026,0
+Sikkim,Four Wheeler,2023,0
+Sikkim,Four Wheeler,2024,16
+Sikkim,Four Wheeler,2025,21
+Sikkim,Four Wheeler,2026,6
+Sikkim,Two Wheeler,2023,0
+Sikkim,Two Wheeler,2024,1
+Sikkim,Two Wheeler,2025,3
+Sikkim,Two Wheeler,2026,6
+Tamil Nadu,EV Bus,2023,43
+Tamil Nadu,EV Bus,2024,53
+Tamil Nadu,EV Bus,2025,430
+Tamil Nadu,EV Bus,2026,210
+Tamil Nadu,Two Wheeler,2023,78425
+Tamil Nadu,Two Wheeler,2024,114765
+Tamil Nadu,Two Wheeler,2025,136464
+Tamil Nadu,Two Wheeler,2026,40395
+Telangana,EV Bus,2023,62
+Telangana,EV Bus,2024,165
+Telangana,EV Bus,2025,211
+Telangana,EV Bus,2026,33
+Telangana,Four Wheeler,2023,5933
+Telangana,Four Wheeler,2024,4988
+Telangana,Four Wheeler,2025,15543
+Telangana,Four Wheeler,2026,2736
+Tripura,EV Bus,2023,0
+Tripura,EV Bus,2024,0
+Tripura,EV Bus,2025,0
+Tripura,EV Bus,2026,0
+Tripura,Four Wheeler,2023,30
+Tripura,Four Wheeler,2024,48
+Tripura,Four Wheeler,2025,62
+Tripura,Four Wheeler,2026,15
+Tripura,Two Wheeler,2023,256
+Tripura,Two Wheeler,2024,415
+Tripura,Two Wheeler,2025,521
+Tripura,Two Wheeler,2026,78
+UT of DNH and DD,EV Bus,2023,0
+UT of DNH and DD,EV Bus,2024,0
+UT of DNH and DD,EV Bus,2025,0
+UT of DNH and DD,EV Bus,2026,0
+UT of DNH and DD,Four Wheeler,2023,42
+UT of DNH and DD,Four Wheeler,2024,215
+UT of DNH and DD,Four Wheeler,2025,410
+UT of DNH and DD,Four Wheeler,2026,103
+UT of DNH and DD,Two Wheeler,2023,100
+UT of DNH and DD,Two Wheeler,2024,261
+UT of DNH and DD,Two Wheeler,2025,173
+UT of DNH and DD,Two Wheeler,2026,45
+Uttar Pradesh,EV Bus,2023,50
+Uttar Pradesh,EV Bus,2024,40
+Uttar Pradesh,EV Bus,2025,102
+Uttar Pradesh,EV Bus,2026,12
+Uttar Pradesh,Four Wheeler,2023,4936
+Uttar Pradesh,Four Wheeler,2024,16007
+Uttar Pradesh,Four Wheeler,2025,30958
+Uttar Pradesh,Four Wheeler,2026,5547
+Uttar Pradesh,Two Wheeler,2023,40633
+Uttar Pradesh,Two Wheeler,2024,95632
+Uttar Pradesh,Two Wheeler,2025,116394
+Uttar Pradesh,Two Wheeler,2026,24178
+Uttarakhand,EV Bus,2023,0
+Uttarakhand,EV Bus,2024,14
+Uttarakhand,EV Bus,2025,11
+Uttarakhand,EV Bus,2026,1
+Uttarakhand,Four Wheeler,2023,496
+Uttarakhand,Four Wheeler,2024,986
+Uttarakhand,Four Wheeler,2025,1819
+Uttarakhand,Four Wheeler,2026,586
+Uttarakhand,Two Wheeler,2023,5688
+Uttarakhand,Two Wheeler,2024,8249
+Uttarakhand,Two Wheeler,2025,8637
+Uttarakhand,Two Wheeler,2026,1525
+West Bengal,EV Bus,2023,15
+West Bengal,EV Bus,2024,108
+West Bengal,EV Bus,2025,150
+West Bengal,EV Bus,2026,28
+West Bengal,Four Wheeler,2023,2592
+West Bengal,Four Wheeler,2024,4334
+West Bengal,Four Wheeler,2025,7771
+West Bengal,Four Wheeler,2026,1872
+West Bengal,Two Wheeler,2023,11413
+West Bengal,Two Wheeler,2024,22911
+West Bengal,Two Wheeler,2025,26375
+West Bengal,Two Wheeler,2026,5151

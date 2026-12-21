@@ -1,5 +1,9 @@
 # EV Intelligence – India's EV Adoption & Charging Infrastructure Analysis
 
+## Version 2 — Infrastructure planning application
+
+This development branch adds a runnable decision-support application with a validated ingestion pipeline, SQLite/PostgreSQL support, FastAPI, an interactive dashboard, historical charging snapshots, screening scores, configurable scenarios, CSV export, tests and Docker packaging. See [Version 2 setup, methodology and limitations](v2/README.md). The original analysis below is retained unchanged.
+
 ## Project Overview
 
 EV Intelligence is a data analytics project that explores electric vehicle (EV) adoption across Indian states and union territories and examines the availability of public EV charging infrastructure.

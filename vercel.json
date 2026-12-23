@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "main.py": {
+      "includeFiles": "{ev_registrations_clean.csv,ev_charging_stations_clean.csv,v2/data/**,v2/static/**}"
+    }
+  }
+}

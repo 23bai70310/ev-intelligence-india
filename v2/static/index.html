@@ -39,6 +39,25 @@ button:disabled{cursor:not-allowed;opacity:.6}
 .metric-help p{margin:6px 0 0;font-size:12px}
 .score-help{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-size:12px}
 .score-help p{margin:7px 0 0}
+.score-explainer{padding:18px 20px;background:#e8f4ed;border:1px solid #cbded4;border-radius:12px;margin:20px 0;scroll-margin-top:20px}
+.score-explainer h2{font-size:18px;margin:0 0 6px}
+.score-explainer p{font-size:13px;color:#36594e;margin:4px 0 10px;line-height:1.5}
+.score-factors{display:grid;grid-template-columns:7fr 3fr;gap:10px;margin:10px 0}
+.score-factor{background:#fff;border:1px solid #cee0d6;border-radius:8px;padding:12px;font-size:12px;line-height:1.45}
+.score-factor strong{font-size:15px;display:block;color:#075e4d;margin:0 0 3px}
+.score-factor b{display:block;margin-bottom:3px}
+.score-breakdown{background:#fff;border:1px solid #dbe8e0;padding:14px 16px;border-radius:8px;margin:14px 0 8px;scroll-margin-top:20px}
+.score-breakdown h3{font-size:15px;margin:0 0 4px}
+.score-breakdown p{font-size:12px;color:#426159;margin:4px 0}
+.score-component{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(90px,1fr) 70px;align-items:center;gap:12px;margin:12px 0}
+.score-component .label{font-weight:650;color:#274c40;font-size:12px}
+.score-component small{display:block;font-size:11px;margin-top:3px}
+.score-component .points{text-align:right;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
+.score-component .track{height:12px}
+.score-component .growth-fill{background:#8b6c38}
+.score-breakdown .score-total{border-top:1px solid var(--line);padding-top:9px;margin-top:10px;font-weight:700;color:var(--teal);font-size:14px}
+.score-link{display:block;font-size:11px;color:var(--teal);margin-top:5px;text-underline-offset:2px}
+@media(max-width:560px){.score-factors{grid-template-columns:1fr}.score-component{grid-template-columns:minmax(0,1fr) 72px;gap:5px 10px}.score-component .track{grid-row:2;grid-column:1/-1}.score-component .points{grid-column:2;grid-row:1}}
 .detail-panel{background:#f9fcfa;border:1px solid #cbded4;border-radius:12px;padding:18px 20px;margin-top:20px;scroll-margin-top:20px}
 .detail-top{display:flex;align-items:start;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .detail-top h2{margin-bottom:3px}
@@ -110,21 +129,38 @@ summary:focus-visible{outline:3px solid #e4a448;outline-offset:3px}
 <div class="metric"><div class="label">Change since prior snapshot</div><div class="value" id="change">—</div><small id="prevDate">—</small><details class="metric-help"><summary>How is change measured?</summary><p>The selected station total minus the previous available snapshot. Changes may also reflect reporting revisions.</p></details></div>
 <div class="metric"><div class="label">Comparable states / UTs</div><div class="value" id="comparable">—</div><small>Eligible for screening score</small><details class="metric-help"><summary>Why exclude regions?</summary><p>Scoring requires all three registration categories, a positive station count and comparable prior-year registrations.</p></details></div>
 </section>
+<section class="score-explainer" id="score-explainer" aria-labelledby="score-title">
+  <h2 id="score-title">What is a screening score?</h2>
+  <p><strong>A score from 0 to 100 that helps prioritize regions for further charging-infrastructure research.</strong> A higher score means a region ranks relatively higher in this comparison. It does not mean a shortage of chargers has been proven.</p>
+  <div class="score-factors">
+    <div class="score-factor"><strong>70% of the score</strong><b>Annual registrations per station</b>More new EV registrations relative to reported stations raises a region's relative rank.</div>
+    <div class="score-factor"><strong>30% of the score</strong><b>Year-over-year EV growth</b>Faster growth in new registrations raises a region's relative rank.</div>
+  </div>
+  <p>Both metrics are converted to relative ranks (percentiles) among eligible regions, then combined using the weights above. A score of 80 is not an 80% shortage, probability or measured demand. These are illustrative weights, not an official industry index.</p>
+  <details class="score-help"><summary>See the exact formula</summary><p>For each metric: percentile = 100 × (number of eligible regions with a smaller value + half the number with an equal value) ÷ number of eligible regions.</p><p>Screening score = (0.70 × registration-per-station percentile) + (0.30 × registration-growth percentile). Scores are rounded to one decimal place.</p></details>
+</section>
 <section class="cards" id="screening">
-<div class="card"><h2>Infrastructure screening</h2><p class="caption">Top screening scores among eligible regions. Higher means investigate first, not build first.</p><div id="rankChart" class="chart"></div><details class="score-help"><summary>How are screening scores calculated?</summary><p>70% weight on the relative rank of annual registrations per station; 30% weight on the relative rank of annual registration growth. Scores are comparable only among eligible regions for the chosen baseline.</p><p>A higher score suggests greater priority for further investigation, not that it is a proven site for new chargers.</p></details></div>
+<div class="card"><h2>Infrastructure screening</h2><p class="caption">Top screening scores (0–100) among eligible regions. Select a region to see its score calculation.</p><div id="rankChart" class="chart"></div><p class="caption" style="margin-top:12px">Scores are relative to this selected year and snapshot. Unscored regions have insufficient comparable data.</p></div>
 <div class="card"><h2>Regional score tile map</h2><p class="caption">Schematic arrangement, not geographic boundaries. Select a tile for state details.</p><div class="tilemap" id="map" aria-label="State and Union Territory tiles"></div><div class="legend"><span><b style="background:#0a6d5d"></b>75–100</span><span><b style="background:#67b39e"></b>50–&lt;75</span><span><b style="background:#cbe9de"></b>Below 50</span><span><b style="background:#e1e4e3"></b>Unscored</span></div></div>
 </section>
 <section class="detail-panel" id="region-details" aria-labelledby="selected-heading">
   <div class="detail-top"><div><h2 id="selected-heading" tabindex="-1">Region details</h2><p id="selected-caption" class="muted">Select a region to inspect its metrics.</p></div><span class="pill" id="selected-status">—</span></div>
   <div class="detail-stats" id="selected-stats"></div>
   <p class="detail-explanation" id="selected-explanation"></p>
+  <div class="score-breakdown hide" id="score-breakdown" aria-label="Selected region screening score calculation">
+    <h3>How this region's score was calculated</h3>
+    <div id="score-components"></div>
+    <p id="score-total" class="score-total"></p>
+    <p>Displayed values are rounded; the final score is the result of the unrounded weighted percentiles.</p>
+    <a class="score-link" href="#score-explainer">What does a screening score mean?</a>
+  </div>
   <p class="detail-note" id="selected-note"></p>
 </section>
 <section class="cards" id="planning">
 <div class="card"><div class="section-head"><div><h2>Registration trends</h2><p class="caption" id="trendCaption">Reported counts; partial-year values are shown separately.</p></div><div><label for="region">Region</label><select id="region"></select></div></div><div id="trendChart" class="stack"></div><p id="trendNote" class="caption" style="margin-top:16px"></p></div>
 <div class="card" id="scenario-card"><h2>Station planning scenario</h2><p class="caption" id="scenarioCaption">Select a region to estimate station requirements under your assumptions.</p><form id="scenarioForm"><div class="scenario-form"><div><label for="growth">Annual growth (%)</label><input id="growth" type="number" value="15" min="-90" max="150" step="0.1" aria-describedby="growth-hint" required><small id="growth-hint" class="form-hint">Assumed year-on-year registration growth.</small></div><div><label for="target">Annual registrations per station</label><input id="target" type="number" value="30" min="1" max="10000" step="1" aria-describedby="target-hint" required><small id="target-hint" class="form-hint">Illustrative planning target, not a capacity standard.</small></div><div><label for="horizon">Years after baseline</label><input id="horizon" type="number" value="2" min="1" max="5" aria-describedby="horizon-hint" required><small id="horizon-hint" class="form-hint">Years beyond the selected registration year.</small></div></div><div class="scenario-action"><button id="calculate" type="submit">Calculate scenario</button><button id="reset-assumptions" class="secondary" type="button">Reset assumptions</button></div></form><div id="scenarioStatus" class="caption" role="status" style="margin:12px 0"></div><div class="result-grid" id="scenarioResults" aria-live="polite"></div><p class="result-foot" id="scenarioDetail"></p><p class="caption" style="margin-top:12px">Assumes compound growth and no change in the selected station inventory. Not an EV fleet forecast, financial estimate or site recommendation.</p></div>
 </section>
-<section class="card table-card" id="comparison"><div class="section-head"><div><h2>State &amp; UT comparison</h2><p class="caption">Missing category records are not treated as zero. Unscored regions remain visible.</p></div><div class="table-filters"><input id="search" type="search" aria-label="Search regions" placeholder="Search regions"><select id="sort" aria-label="Sort by"><option value="score">Screening score</option><option value="ratio">Registrations / station</option><option value="stations">Installed stations</option><option value="registrations">Reported registrations</option><option value="station_change">Station change</option></select></div></div><p class="table-tip" id="table-summary" role="status"></p><div class="table-scroll" tabindex="0" aria-label="Scrollable comparison table"><table><thead><tr><th>Region</th><th>Annual registrations</th><th>Stations</th><th>Station change</th><th>Annual EVs / station</th><th>Annual growth</th><th>Score</th><th>Coverage / status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="card table-card" id="comparison"><div class="section-head"><div><h2>State &amp; UT comparison</h2><p class="caption">Missing category records are not treated as zero. Unscored regions remain visible.</p></div><div class="table-filters"><input id="search" type="search" aria-label="Search regions" placeholder="Search regions"><select id="sort" aria-label="Sort by"><option value="score">Screening score</option><option value="ratio">Registrations / station</option><option value="stations">Installed stations</option><option value="registrations">Reported registrations</option><option value="station_change">Station change</option></select></div></div><p class="table-tip" id="table-summary" role="status"></p><div class="table-scroll" tabindex="0" aria-label="Scrollable comparison table"><table><thead><tr><th>Region</th><th>Annual registrations</th><th>Stations</th><th>Station change</th><th>Annual EVs / station</th><th>Annual growth</th><th><a href="#score-explainer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Screening score ⓘ</a></th><th>Coverage / status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <section class="method" id="methodology"><h3>Data &amp; methodology</h3><p id="sources"></p><p>The registration numerator counts annual new registrations in two-wheelers, four-wheelers and buses, not all active EVs. A station is not necessarily one connector, operational or publicly accessible. The sources have different reference dates; differences in station counts can also reflect reporting changes. Missing categories, zero station counts and unavailable previous-year growth prevent scoring. No population, traffic, charging capacity, utilisation, land, grid or financial data are included. Use the score only for initial research.</p><p>Scenario formula: ceil(baseline annual registrations × (1 + growth / 100)^years / target annual registrations per station). Additional stations = max(0, implied stations − snapshot inventory).</p><a href="https://analytics.parivahan.gov.in/analytics/vahanpublicreport" target="_blank" rel="noopener">VAHAN reporting portal</a> · <a href="https://evyatra.beeindia.gov.in/" target="_blank" rel="noopener">BEE EV Yatra</a></section>
 </div>
 </main><footer>EV Intelligence India • Research prototype</footer>
@@ -172,12 +208,37 @@ function updateSelectionMarks(){
   document.querySelectorAll('button[data-region]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.region===selected)));
   document.querySelectorAll('tr[data-region]').forEach(row=>row.classList.toggle('selected-row',row.dataset.region===selected));
 }
+// The frontend explains the same mid-rank percentile calculation used by
+// analytics.py. The final displayed score continues to come from the API.
+function relativePercentile(value,values){
+  const lower=values.filter(v=>v<value).length,equal=values.filter(v=>v===value).length;
+  return 100*(lower+0.5*equal)/values.length;
+}
+function renderScoreBreakdown(row,eligible){
+  const panel=$('score-breakdown'),out=$('score-components');
+  out.replaceChildren();
+  if(!row||row.score===null||!eligible.length){panel.classList.add('hide');$('score-total').textContent='';return;}
+  panel.classList.remove('hide');
+  const parts=[
+    {label:'Annual registrations per station',value:fmt(row.ratio),percentile:relativePercentile(row.ratio,eligible.map(x=>x.ratio)),weight:70,cls:''},
+    {label:'Annual registration growth',value:pct(row.growth_pct),percentile:relativePercentile(row.growth_pct,eligible.map(x=>x.growth_pct)),weight:30,cls:'growth-fill'}
+  ];
+  parts.forEach(part=>{
+    const component=el('div',null,'score-component'),label=el('div',null,'label');
+    label.append(el('span',part.label),el('small',part.value+' observed · '+fmt(part.percentile)+' percentile · '+part.weight+'% weight'));
+    const track=el('div',null,'track'),fill=el('div',null,'fill '+part.cls);
+    fill.style.width=part.percentile+'%';track.setAttribute('aria-hidden','true');track.append(fill);
+    component.append(label,track,el('span',fmt(part.percentile*part.weight/100)+' / '+part.weight,'points'));
+    out.append(component);
+  });
+  $('score-total').textContent='Combined screening score: '+fmt(row.score)+' / 100';
+}
 function updateSelection(){
   updateSelectionMarks();
   const row=data.rows.find(r=>r.state===selected),out=$('selected-stats');
   $('selected-heading').textContent=selected==='All India'?'All India — overview':selected+' — region details';
   $('selected-caption').textContent=data.year+' registrations · '+data.snapshot+' station snapshot';
-  out.replaceChildren();
+  out.replaceChildren();renderScoreBreakdown(row,data.rows.filter(r=>r.score!==null));
   function stat(label,value){const box=el('div',null,'detail-stat');box.append(el('span',label),el('strong',value));out.append(box);}
   if(!row){
     $('selected-status').textContent='National view';$('selected-status').className='pill';
@@ -192,6 +253,7 @@ function updateSelection(){
   $('selected-status').textContent=row.status;$('selected-status').className=row.status==='Comparable'?'pill':'pill warn';
   stat('Annual registrations',fmt(row.registrations));stat('Reported stations',fmt(row.stations));
   stat('Registrations per station',fmt(row.ratio));stat('Screening score',row.score===null?'—':fmt(row.score)+' / 100');
+  const help=el('a','What is this?','score-link');help.href='#score-explainer';out.lastElementChild.append(help);
   if(row.score===null){
     $('selected-explanation').textContent='This region is not ranked: '+row.status+'. Reported values remain visible, but missing information is not treated as zero.';
   }else{

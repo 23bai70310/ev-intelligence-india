@@ -42,10 +42,16 @@ button:disabled{cursor:not-allowed;opacity:.6}
 .score-explainer{padding:18px 20px;background:#e8f4ed;border:1px solid #cbded4;border-radius:12px;margin:20px 0;scroll-margin-top:20px}
 .score-explainer h2{font-size:18px;margin:0 0 6px}
 .score-explainer p{font-size:13px;color:#36594e;margin:4px 0 10px;line-height:1.5}
-.score-factors{display:grid;grid-template-columns:7fr 3fr;gap:10px;margin:10px 0}
+.score-factors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .score-factor{background:#fff;border:1px solid #cee0d6;border-radius:8px;padding:12px;font-size:12px;line-height:1.45}
 .score-factor strong{font-size:15px;display:block;color:#075e4d;margin:0 0 3px}
 .score-factor b{display:block;margin-bottom:3px}
+.score-factor .example-number{font-size:25px;line-height:1.15;font-weight:750;color:#075e4d;margin:6px 0 2px}
+.score-factor .example-label{color:var(--muted);font-size:12px}
+.ratio-chart .bar-row{grid-template-columns:minmax(90px,155px) minmax(0,1fr) 48px}
+#score-breakdown>summary{font-weight:650;font-size:13px;cursor:pointer;color:var(--teal)}
+#score-breakdown[open]>summary{margin-bottom:14px}
+@media(max-width:480px){.ratio-chart .bar-row{grid-template-columns:100px minmax(0,1fr) 42px}}
 .score-breakdown{background:#fff;border:1px solid #dbe8e0;padding:14px 16px;border-radius:8px;margin:14px 0 8px;scroll-margin-top:20px}
 .score-breakdown h3{font-size:15px;margin:0 0 4px}
 .score-breakdown p{font-size:12px;color:#426159;margin:4px 0}
@@ -96,7 +102,7 @@ summary:focus-visible{outline:3px solid #e4a448;outline-offset:3px}
   <div>
     <div class="eyebrow">EV charging in India</div>
     <h1 id="page-title">Where might India need more EV charging stations?</h1>
-    <p>Find states worth studying for new charging stations. Compare how many new EVs are registered, how many stations are reported, and what could happen as EV use grows.</p>
+    <p>Compare new EV registrations with reported charging stations. Find places to investigate for possible gaps, and explore how the numbers could change as EV use grows.</p>
     <div class="hero-actions">
       <a class="button" href="#analysis-controls">Start exploring</a>
       <button class="secondary" id="example" type="button" disabled>Try Chandigarh example</button>
@@ -106,7 +112,7 @@ summary:focus-visible{outline:3px solid #e4a448;outline-offset:3px}
     <h2>How to use this dashboard</h2>
     <ol>
       <li><strong>Choose a year</strong><span>Pick the year for new EV registrations and the date for charging station counts.</span></li>
-      <li><strong>Choose a state</strong><span>Click a state or Union Territory in the ranking, map or table.</span></li>
+      <li><strong>Choose a state</strong><span>Click a state in the chart, map or table to see its numbers.</span></li>
       <li><strong>Try the calculator</strong><span>Change the expected growth and see how many extra stations the example suggests.</span></li>
     </ol>
   </div>
@@ -127,41 +133,42 @@ summary:focus-visible{outline:3px solid #e4a448;outline-offset:3px}
 <div class="metric"><div class="label">New EV registrations</div><div class="value" id="registrations">—</div><small>Two-wheelers, four-wheelers and buses</small><details class="metric-help"><summary>What counts?</summary><p>The number of new electric two-wheelers, four-wheelers and buses registered that year. It is not the total number of EVs on the road.</p></details></div>
 <div class="metric"><div class="label">Reported charging stations</div><div class="value" id="stations">—</div><small id="stationDate">—</small><details class="metric-help"><summary>What is a station?</summary><p>The number of stations listed on that date. A station can have more than one charging plug. We do not know whether every station is working.</p></details></div>
 <div class="metric"><div class="label">Change in station count</div><div class="value" id="change">—</div><small id="prevDate">—</small><details class="metric-help"><summary>How is change measured?</summary><p>The difference between station counts on the two available dates. It may also include corrections to the data.</p></details></div>
-<div class="metric"><div class="label">Regions we can compare</div><div class="value" id="comparable">—</div><small>Enough data to calculate a score</small><details class="metric-help"><summary>Why are some regions missing a score?</summary><p>We need data for all three EV types, at least one reported station and the previous year's registrations to give a score.</p></details></div>
+<div class="metric"><div class="label">Regions we can compare</div><div class="value" id="comparable">—</div><small>Enough data to count new EVs per station</small><details class="metric-help"><summary>Why are some regions missing?</summary><p>We need new registration data for all three EV types and at least one reported charging station to calculate this number.</p></details></div>
 </section>
 <section class="score-explainer" id="score-explainer" aria-labelledby="score-title">
-  <h2 id="score-title">What is a screening score?</h2>
-  <p><strong>Think of it as a priority score, from 0 to 100.</strong> A higher score means look at that place first when researching where more charging stations may be needed.</p>
+  <h2 id="score-title">How do we spot a possible charging gap?</h2>
+  <p>Divide the number of new EVs registered in a year by the number of reported charging stations. Here is a simple example with imaginary numbers:</p>
   <div class="score-factors">
-    <div class="score-factor"><strong>70% of the score</strong><b>New EV registrations per station</b>States with more new registrations per station than others earn more points.</div>
-    <div class="score-factor"><strong>30% of the score</strong><b>Growth in EV registrations</b>States where new EV registrations grow faster than others earn more points.</div>
+    <div class="score-factor"><b>State A</b>1,000 new EVs ÷ 10 stations<div class="example-number">100</div><div class="example-label">new EVs per station</div></div>
+    <div class="score-factor"><b>State B</b>1,000 new EVs ÷ 50 stations<div class="example-number">20</div><div class="example-label">new EVs per station</div></div>
   </div>
-  <p>For example, if one state scores 80 and another scores 30, study the first state before the second. A score of 80 does not mean 80% of its chargers are missing. Our 70:30 rule is a way to compare states, not an official standard.</p>
-  <details class="score-help"><summary>Technical details: how we calculate it</summary><p>For each metric: percentile = 100 × (number of eligible regions with a smaller value + half the number with an equal value) ÷ number of eligible regions.</p><p>Screening score = (0.70 × registration-per-station percentile) + (0.30 × registration-growth percentile). Scores are rounded to one decimal place.</p></details>
+  <p><strong>Look at State A first:</strong> it has more new EVs for each station. This is a starting point for research, not evidence that its stations are crowded or that it needs a specific number of new stations.</p>
 </section>
 <section class="cards" id="screening">
-<div class="card"><h2>Which regions should we study first?</h2><p class="caption">The 10 highest scores. Click a state to see why it received its score.</p><div id="rankChart" class="chart"></div><p class="caption" style="margin-top:12px">Scores can change when you choose a different year or station date. No score means we do not have enough data.</p></div>
-<div class="card"><h2>Score map</h2><p class="caption">Click a state to see its details. The boxes show an approximate layout, not exact state borders.</p><div class="tilemap" id="map" aria-label="State and Union Territory tiles"></div><div class="legend"><span><b style="background:#0a6d5d"></b>75–100</span><span><b style="background:#67b39e"></b>50–&lt;75</span><span><b style="background:#cbe9de"></b>Below 50</span><span><b style="background:#e1e4e3"></b>Not enough data</span></div></div>
+<div class="card"><h2>Where are there more new EVs per station?</h2><p class="caption">Top 10 regions with enough data, ordered by new EV registrations per reported station. Click a state for details.</p><div id="rankChart" class="chart ratio-chart"></div><p class="caption" style="margin-top:12px">More new EVs per station may be a reason to investigate charging needs further.</p></div>
+<div class="card"><h2>New EVs per station across India</h2><p class="caption">Darker green means more new EVs per reported station. Click a state to see its details. Boxes show approximate locations, not exact borders.</p><div class="tilemap" id="map" aria-label="New EV registrations per station by state and Union Territory"></div><div class="legend"><span><b style="background:#0a6d5d"></b>50 or more</span><span><b style="background:#67b39e"></b>20 to under 50</span><span><b style="background:#cbe9de"></b>Under 20</span><span><b style="background:#e1e4e3"></b>Not enough data</span></div><p class="caption" style="margin-top:10px">Colors group the numbers for easy reading; they are not official targets.</p></div>
 </section>
 <section class="detail-panel" id="region-details" aria-labelledby="selected-heading">
   <div class="detail-top"><div><h2 id="selected-heading" tabindex="-1">Region details</h2><p id="selected-caption" class="muted">Choose a state to see its numbers.</p></div><span class="pill" id="selected-status">—</span></div>
   <div class="detail-stats" id="selected-stats"></div>
   <p class="detail-explanation" id="selected-explanation"></p>
-  <div class="score-breakdown hide" id="score-breakdown" aria-label="How the selected state's score was calculated">
-    <h3>Why did this region get this score?</h3>
+  <details class="score-breakdown hide" id="score-breakdown">
+    <summary>Advanced analysis: combined research score</summary>
+    <p>This optional score combines new EVs per station (70%) and growth in registrations (30%) to order regions for further research. It is not a measure of charger shortages.</p>
     <div id="score-components"></div>
     <p id="score-total" class="score-total"></p>
     <p>We compare each number with other regions. The figures shown are rounded.</p>
-    <a class="score-link" href="#score-explainer">What does this score mean?</a>
-  </div>
+    <p id="research-rank"></p>
+    <p>Technical formula: for each metric, percentile = 100 × (number of eligible regions with a smaller value + half the number with an equal value) ÷ number of eligible regions. Screening score = 0.70 × registrations-per-station percentile + 0.30 × registration-growth percentile. This is our comparison rule, not an official standard.</p>
+  </details>
   <p class="detail-note" id="selected-note"></p>
 </section>
 <section class="cards" id="planning">
 <div class="card"><div class="section-head"><div><h2>EV registrations over time</h2><p class="caption" id="trendCaption">See how new registrations changed from year to year.</p></div><div><label for="region">Region</label><select id="region"></select></div></div><div id="trendChart" class="stack"></div><p id="trendNote" class="caption" style="margin-top:16px"></p></div>
 <div class="card" id="scenario-card"><h2>Charging station calculator</h2><p class="caption" id="scenarioCaption">Choose a state and try different growth assumptions.</p><form id="scenarioForm"><div class="scenario-form"><div><label for="growth">Expected yearly growth (%)</label><input id="growth" type="number" value="15" min="-90" max="150" step="0.1" aria-describedby="growth-hint" required><small id="growth-hint" class="form-hint">How much might new registrations grow each year?</small></div><div><label for="target">Target: new registrations per station</label><input id="target" type="number" value="30" min="1" max="10000" step="1" aria-describedby="target-hint" required><small id="target-hint" class="form-hint">For example, 30 new registrations per station each year. This is your chosen target, not an official rule.</small></div><div><label for="horizon">Years into the future</label><input id="horizon" type="number" value="2" min="1" max="5" aria-describedby="horizon-hint" required><small id="horizon-hint" class="form-hint">How many years after the selected year?</small></div></div><div class="scenario-action"><button id="calculate" type="submit">Calculate</button><button id="reset-assumptions" class="secondary" type="button">Reset numbers</button></div></form><div id="scenarioStatus" class="caption" role="status" style="margin:12px 0"></div><div class="result-grid" id="scenarioResults" aria-live="polite"></div><p class="result-foot" id="scenarioDetail"></p><p class="caption" style="margin-top:12px">This is a what-if calculation. It assumes the station count stays the same and new registrations grow at your chosen rate. It does not predict actual demand or tell you where to build.</p></div>
 </section>
-<section class="card table-card" id="comparison"><div class="section-head"><div><h2>Compare all states and Union Territories</h2><p class="caption">Every region is shown, even if some data is missing. Missing data is not counted as zero.</p></div><div class="table-filters"><input id="search" type="search" aria-label="Search regions" placeholder="Search regions"><select id="sort" aria-label="Sort by"><option value="score">Screening score</option><option value="ratio">Registrations / station</option><option value="stations">Installed stations</option><option value="registrations">Reported registrations</option><option value="station_change">Station change</option></select></div></div><p class="table-tip" id="table-summary" role="status"></p><div class="table-scroll" tabindex="0" aria-label="Scrollable comparison table"><table><thead><tr><th>Region</th><th>Annual registrations</th><th>Stations</th><th>Station change</th><th>New registrations / station</th><th>Annual growth</th><th><a href="#score-explainer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Screening score ⓘ</a></th><th>Data status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section class="method" id="methodology"><h3>Data &amp; methodology</h3><p id="sources"></p><p>We count new registrations, not every EV on the road. Reported stations may have several plugs and may not be working or open to the public. The two datasets come from different dates. We cannot measure actual charger use, traffic, available land, electricity supply or installation costs from these data alone. Use the score to decide what to research next, not where to build.</p><p>Calculator: start with the selected year's new EV registrations, apply your assumed yearly growth, divide by your target registrations per station and round up. Subtract the reported station count to estimate extra stations (never below zero).</p><a href="https://analytics.parivahan.gov.in/analytics/vahanpublicreport" target="_blank" rel="noopener">VAHAN reporting portal</a> · <a href="https://evyatra.beeindia.gov.in/" target="_blank" rel="noopener">BEE EV Yatra</a></section>
+<section class="card table-card" id="comparison"><div class="section-head"><div><h2>Compare all states and Union Territories</h2><p class="caption">Every region is shown, even if some data is missing. Missing data is not counted as zero.</p></div><div class="table-filters"><input id="search" type="search" aria-label="Search regions" placeholder="Search regions"><select id="sort" aria-label="Sort by"><option value="ratio">Most new EVs per station</option><option value="growth_pct">Fastest growth in registrations</option><option value="stations">Installed stations</option><option value="registrations">Reported registrations</option><option value="station_change">Station change</option></select></div></div><p class="table-tip" id="table-summary" role="status"></p><div class="table-scroll" tabindex="0" aria-label="Scrollable comparison table"><table><thead><tr><th>Region</th><th>Annual registrations</th><th>Stations</th><th>Station change</th><th>New registrations / station</th><th>Annual growth</th><th>Data status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="method" id="methodology"><h3>Data &amp; methodology</h3><p id="sources"></p><p>We count new registrations, not every EV on the road. Reported stations may have several plugs and may not be working or open to the public. The two datasets come from different dates. We cannot measure actual charger use, traffic, available land, electricity supply or installation costs from these data alone. Use the numbers to decide what to research next, not where to build. The optional combined research score is available in state details and the CSV export.</p><p>Calculator: start with the selected year's new EV registrations, apply your assumed yearly growth, divide by your target registrations per station and round up. Subtract the reported station count to estimate extra stations (never below zero).</p><a href="https://analytics.parivahan.gov.in/analytics/vahanpublicreport" target="_blank" rel="noopener">VAHAN reporting portal</a> · <a href="https://evyatra.beeindia.gov.in/" target="_blank" rel="noopener">BEE EV Yatra</a></section>
 </div>
 </main><footer>EV Intelligence India • Research tool</footer>
 <script>
@@ -188,27 +195,29 @@ function populate(select,items){select.replaceChildren(...items.map(x=>{let o=el
 function filters(){return {year:$('year').value,snapshot:$('snapshot').value}}
 function renderOverview(){
  const s=data.summary;$('registrations').textContent=fmt(s.reported_registrations);$('stations').textContent=fmt(s.stations);
- $('change').textContent=signed(s.station_change);$('comparable').textContent=s.comparable_regions+' / '+s.total_regions;
+ $('change').textContent=signed(s.station_change);$('comparable').textContent=data.rows.filter(r=>r.ratio!==null).length+' / '+s.total_regions;
  $('stationDate').textContent='As of '+data.snapshot+' · '+s.station_regions+' regions';$('prevDate').textContent=data.previous_snapshot?'Compared with '+data.previous_snapshot:'No previous snapshot';
  $('freshness').replaceChildren(el('span','EV data through '+meta.registration_cutoff),el('span','Station count on '+data.snapshot));
- $('notice').textContent='This is past data, not live charger availability. We compare '+data.year+' new registrations with stations counted on '+data.snapshot+'. Some EV types may be missing from national totals; '+(s.total_regions-s.comparable_regions)+' of '+s.total_regions+' regions do not have enough data for a score. EV data through '+meta.registration_cutoff+'.';
+ $('notice').textContent='This is past data, not live charger availability. We compare '+data.year+' new registrations with stations counted on '+data.snapshot+'. Some EV types may be missing from national totals; '+data.rows.filter(r=>r.ratio===null).length+' of '+s.total_regions+' regions do not have enough data to calculate new EVs per station. EV data through '+meta.registration_cutoff+'.';
  $('export').href='/api/export?'+new URLSearchParams(filters());
- const chart=$('rankChart');chart.replaceChildren();const ranked=data.rows.filter(r=>r.score!==null).slice(0,10);
- if(!ranked.length)chart.append(el('p','Not enough data to give scores for this year.','muted'));
- ranked.forEach(r=>{let row=el('div',null,'bar-row'),b=el('button',r.state),track=el('div',null,'track'),fill=el('div',null,'fill');b.onclick=()=>selectState(r.state,true);b.dataset.region=r.state;fill.style.width=r.score+'%';track.append(fill);row.append(b,track,el('span',fmt(r.score),'bar-val'));chart.append(row)});
- let map=$('map');map.replaceChildren();tiles.forEach(([code,state,row,col])=>{let item=data.rows.find(r=>r.state===state),b=el('button',code,'tile');b.style.gridRow=row;b.style.gridColumn=col;b.dataset.level=item.score===null?0:item.score>=75?3:item.score>=50?2:1;b.title=state+' — '+(item.score===null?'no score':'score '+fmt(item.score));b.setAttribute('aria-label',b.title);b.onclick=()=>selectState(state,true);b.dataset.region=state;map.append(b)});
+ const chart=$('rankChart');chart.replaceChildren();
+ const ranked=data.rows.filter(r=>r.ratio!==null).sort((a,b)=>b.ratio-a.ratio||a.state.localeCompare(b.state)).slice(0,10);
+ const maxRatio=Math.max(1,...ranked.map(r=>r.ratio));
+ if(!ranked.length)chart.append(el('p','Not enough data to compare new EVs per station for this year.','muted'));
+ ranked.forEach(r=>{let row=el('div',null,'bar-row'),b=el('button',r.state),track=el('div',null,'track'),fill=el('div',null,'fill');b.onclick=()=>selectState(r.state,true);b.dataset.region=r.state;fill.style.width=(r.ratio/maxRatio*100)+'%';track.setAttribute('aria-hidden','true');track.append(fill);row.append(b,track,el('span',fmt(r.ratio),'bar-val'));chart.append(row)});
+ let map=$('map');map.replaceChildren();tiles.forEach(([code,state,row,col])=>{let item=data.rows.find(r=>r.state===state),b=el('button',code,'tile');b.style.gridRow=row;b.style.gridColumn=col;const ratio=item?.ratio??null;b.dataset.level=ratio===null?0:ratio>=50?3:ratio>=20?2:1;b.title=state+' — '+(ratio===null?'not enough data':fmt(ratio)+' new EVs per station');b.setAttribute('aria-label',b.title);b.onclick=()=>selectState(state,true);b.dataset.region=state;map.append(b)});
  let source=$('sources');source.replaceChildren(el('strong','Registrations: '),document.createTextNode(meta.registration_source+' • through '+meta.registration_cutoff+'. '),el('strong','Stations: '),document.createTextNode(meta.station_sources[data.snapshot]||'Source not recorded.'+' '));
  if(data.snapshot==='2026-07-29'){let a=el('a','Official July answer (PDF)');a.href='https://www.heavyindustries.gov.in/sites/default/files/2026-08/rsauq_2333.pdf';a.target='_blank';a.rel='noopener';source.append(document.createTextNode(' '),a)}
  renderTable();updateSelection();
 }
 // Keep API status values intact; translate them only for the interface.
 function statusLabel(status){
-  return ({'Comparable':'Enough data','Incomplete registration coverage':'Missing EV registration data','Missing station count':'Missing station count','Zero stations; ratio undefined':'No reported stations','Prior-year growth unavailable':'Missing previous year data'})[status]||status;
+  return ({'Comparable':'Enough data','Incomplete registration coverage':'Missing EV registration data','Missing station count':'Missing station count','Zero stations; ratio undefined':'No reported stations','Prior-year growth unavailable':'Growth data missing'})[status]||status;
 }
 function statusExplanation(status){
-  return ({'Incomplete registration coverage':'One or more EV types are missing from the registration data.','Missing station count':'We do not have a station count for this date.','Zero stations; ratio undefined':'No stations are reported, so registrations per station cannot be calculated.','Prior-year growth unavailable':'We cannot compare growth because the previous year has missing or unusable registration data.'})[status]||'Some information needed for the score is missing.';
+  return ({'Incomplete registration coverage':'One or more EV types are missing from the registration data.','Missing station count':'We do not have a station count for this date.','Zero stations; ratio undefined':'No stations are reported, so registrations per station cannot be calculated.','Prior-year growth unavailable':'We cannot compare growth because the previous year has missing or unusable registration data.'})[status]||'Some information is missing.';
 }
-function renderTable(){const q=$('search').value.toLowerCase(),sort=$('sort').value;let rows=data.rows.filter(r=>r.state.toLowerCase().includes(q)).sort((a,b)=>(a[sort]===null)-(b[sort]===null)||(b[sort]??0)-(a[sort]??0)||a.state.localeCompare(b.state));$('table-summary').textContent='Showing '+rows.length+' of '+data.rows.length+' regions. Click a name to see more.';$('rows').replaceChildren();rows.forEach(r=>{let tr=el('tr'),td=el('td'),b=el('button',r.state);tr.dataset.region=r.state;b.onclick=()=>selectState(r.state,true);b.dataset.region=r.state;td.append(b);tr.append(td);[fmt(r.registrations),fmt(r.stations),signed(r.station_change),fmt(r.ratio),pct(r.growth_pct),fmt(r.score)].forEach(v=>tr.append(el('td',v)));let cell=el('td'),pill=el('span',statusLabel(r.status),r.status==='Comparable'?'pill':'pill warn');cell.append(pill);tr.append(cell);$('rows').append(tr)});if(!rows.length){let tr=el('tr'),td=el('td','No matching regions');td.colSpan=8;tr.append(td);$('rows').append(tr)}updateSelectionMarks()}
+function renderTable(){const q=$('search').value.toLowerCase(),sort=$('sort').value;let rows=data.rows.filter(r=>r.state.toLowerCase().includes(q)).sort((a,b)=>(a[sort]===null)-(b[sort]===null)||(b[sort]??0)-(a[sort]??0)||a.state.localeCompare(b.state));$('table-summary').textContent='Showing '+rows.length+' of '+data.rows.length+' regions. Click a name to see more.';$('rows').replaceChildren();rows.forEach(r=>{let tr=el('tr'),td=el('td'),b=el('button',r.state);tr.dataset.region=r.state;b.onclick=()=>selectState(r.state,true);b.dataset.region=r.state;td.append(b);tr.append(td);[fmt(r.registrations),fmt(r.stations),signed(r.station_change),fmt(r.ratio),pct(r.growth_pct)].forEach(v=>tr.append(el('td',v)));let cell=el('td'),pill=el('span',statusLabel(r.status),r.status==='Comparable'?'pill':'pill warn');cell.append(pill);tr.append(cell);$('rows').append(tr)});if(!rows.length){let tr=el('tr'),td=el('td','No matching regions');td.colSpan=7;tr.append(td);$('rows').append(tr)}updateSelectionMarks()}
 // Selection marks use aria-pressed so keyboard and screen-reader users can
 // discover the active region. The summary reuses the API's validated numbers.
 function updateSelectionMarks(){
@@ -223,7 +232,7 @@ function relativePercentile(value,values){
 }
 function renderScoreBreakdown(row,eligible){
   const panel=$('score-breakdown'),out=$('score-components');
-  out.replaceChildren();
+  panel.open=false;out.replaceChildren();
   if(!row||row.score===null||!eligible.length){panel.classList.add('hide');$('score-total').textContent='';return;}
   panel.classList.remove('hide');
   const parts=[
@@ -238,7 +247,8 @@ function renderScoreBreakdown(row,eligible){
     component.append(label,track,el('span',fmt(part.percentile*part.weight/100)+' / '+part.weight,'points'));
     out.append(component);
   });
-  $('score-total').textContent='Total screening score: '+fmt(row.score)+' / 100';
+  $('score-total').textContent='Combined research (screening) score: '+fmt(row.score)+' / 100';
+  $('research-rank').textContent='Research rank: '+(1+eligible.filter(r=>r.score>row.score).length)+' of '+eligible.length+' regions with enough data. A higher score places a region earlier in this research ranking.';
 }
 function updateSelection(){
   updateSelectionMarks();
@@ -251,7 +261,7 @@ function updateSelection(){
     $('selected-status').textContent='National view';$('selected-status').className='pill';
     stat('New EV registrations',fmt(data.summary.reported_registrations));
     stat('Reported stations',fmt(data.summary.stations));
-    stat('Regions with a score',data.summary.comparable_regions+' / '+data.summary.total_regions);
+    stat('Regions we can compare',data.rows.filter(r=>r.ratio!==null).length+' / '+data.summary.total_regions);
     stat('Station change',signed(data.summary.station_change));
     $('selected-explanation').textContent="See India's registration trends or choose a state to try the calculator.";
     $('selected-note').textContent='Some EV registration data may be missing.';
@@ -259,15 +269,19 @@ function updateSelection(){
   }
   $('selected-status').textContent=statusLabel(row.status);$('selected-status').className=row.status==='Comparable'?'pill':'pill warn';
   stat('New EV registrations',fmt(row.registrations));stat('Reported stations',fmt(row.stations));
-  stat('Registrations per station',fmt(row.ratio));stat('Screening score',row.score===null?'—':fmt(row.score)+' / 100');
-  const help=el('a','What is this?','score-link');help.href='#score-explainer';out.lastElementChild.append(help);
-  if(row.score===null){
-    $('selected-explanation').textContent='We cannot give this region a score. '+statusExplanation(row.status)+' Missing data is not counted as zero.';
+  stat('New EVs per station',fmt(row.ratio));stat('Change in new EV registrations vs last year',pct(row.growth_pct));
+  const help=el('a','How is this number calculated?','score-link');help.href='#score-explainer';out.children[2].append(help);
+  if(row.ratio===null){
+    $('selected-explanation').textContent='We cannot calculate new EVs per station here. '+statusExplanation(row.status)+' Missing data is not counted as zero.';
   }else{
-    const comparable=data.rows.filter(r=>r.score!==null),rank=1+comparable.filter(r=>r.score>row.score).length;
-    $('selected-explanation').textContent='Rank '+rank+' out of '+comparable.length+' regions with enough data. '+selected+' had '+fmt(row.ratio)+' new registrations for every reported station. Registrations changed by '+pct(row.growth_pct)+' compared with the previous year. These two numbers explain the score below.';
+    let comparison='';const count=data.rows.filter(r=>r.ratio!==null).length;
+    const rank=1+data.rows.filter(r=>r.ratio!==null&&r.ratio>row.ratio).length;
+    comparison=selected+' is '+(rank===1?'highest':'#'+rank)+' out of '+count+' regions by new EVs per station.';
+    const growth=row.growth_pct===null?' We do not have enough data to compare registrations with the previous year.':row.growth_pct>0?' New EV registrations rose by '+fmt(row.growth_pct)+'% from the previous year.':row.growth_pct<0?' New EV registrations fell by '+fmt(Math.abs(row.growth_pct))+'% from the previous year.':' New EV registrations were unchanged from the previous year.';
+    $('selected-explanation').textContent=fmt(row.registrations)+' new EVs ÷ '+fmt(row.stations)+' reported stations = '+fmt(row.ratio)+' new EVs per station. '+comparison+growth;
   }
-  $('selected-note').textContent='A high score means look at this place first. It does not prove that more chargers are needed.';
+  $('selected-note').textContent='This compares registrations and station counts, not actual charger usage. It cannot prove that more stations are needed.';
+
 }
 
 async function loadDetails(){
@@ -337,7 +351,7 @@ async function example(){
   }
   $('year').value='2025';updateSnapshots();$('snapshot').value='2026-07-29';
   selected='Chandigarh';$('region').value=selected;resetAssumptions();
-  $('search').value='';$('sort').value='score';
+  $('search').value='';$('sort').value='ratio';
   if(await refresh()){$('selected-heading').focus({preventScroll:true});$('region-details').scrollIntoView({block:'start'});}
 }
 $('scenarioForm').onsubmit=e=>{e.preventDefault();if(!refreshing)calculate()};
